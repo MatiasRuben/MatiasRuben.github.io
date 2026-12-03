@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matías Ruben · Informes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mut:light-dark(#5a6070,#9aa1b0);--rule:light-dark(#dfe2e8,#272c36);--car:light-dark(#c1121f,#ef5a63);--pru:light-dark(#0b4f8a,#5ea4e6);--ocr:light-dark(#a0670a,#e0a63e);--grn:light-dark(#2f6f4f,#6cc19a);--plum:light-dark(#6a3d8f,#b08ad6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+a{color:var(--pru)}a:focus-visible{outline:2px solid var(--car);outline-offset:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{padding-bottom:12px}
+h1{font-weight:600;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.lede{max-width:62ch;margin:0 0 14px;font-size:17px}
+.contact{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--mut);font-size:15px}
+.contact a{color:inherit}
+</style>
+<header class="band">
+  <h1>Informes fiscales que elaboré o en los que participé</h1>
+  <p class="lede">Matías Ruben, Junior Fiscal Analyst en IARAF (Instituto Argentino de Análisis Fiscal). Estos son los informes públicos del instituto que elaboré o en los que colaboré desde julio de 2026. Las publicaciones son institucionales de IARAF.</p>
+  <div class="contact">
+    <a href="https://www.linkedin.com/in/matias-ruben10/">linkedin.com/in/matias-ruben10</a>
+    <span>matiasruben200@gmail.com</span>
+    <span>Córdoba, Argentina</span>
+  </div>
+</header>
+
+
+<style>
+.series{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:34px 48px}
+.s h3{font-size:22px;font-weight:600;margin:0 0 2px;display:flex;align-items:center;gap:10px}
+.s h3 i{width:12px;height:12px;border-radius:50%;flex:none}
+.s .d{color:var(--mut);font-size:14px;margin:0 0 10px}
+.s ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.s li{display:grid;grid-template-columns:5.6em 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.s time{color:var(--mut);font-size:14px;white-space:nowrap;padding-top:2px}
+.s a{text-decoration:none;font-weight:600}.s a:hover{text-decoration:underline}
+.s small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+footer{color:var(--mut);font-size:13px;border-top:1px solid var(--rule)}
+</style>
+<section class="band" style="padding-top:20px;border-top:0"><div class="series" id="series"></div></section>
+<footer class="band">Todos los links llevan a iaraf.org. Las cifras de cada resumen corresponden a las estimaciones publicadas en el informe.</footer>
+
+<script>
+{
+const U = n => "https://www.iaraf.org/index.php/13-areas-de-estudio/area-fiscal/" + n;
+const S = [
+ {k:"esp", n:"Informes temáticos", c:"--car", d:"Análisis sobre temas puntuales de la coyuntura fiscal.", r:[
+  ["2026-11-18","768-informe-economico-18-11-26","El amortiguador del precio de la nafta de YPF","Cómo habría evolucionado el precio de la nafta si hubiera seguido al Brent, frente al esquema vigente desde abril."],
+  ["2026-10-29","763-informe-economico-29-10-26","Monitor de recaudación tributaria nacional","Recaudación real por habitante acumulada a septiembre, la más baja en seis años."],
+  ["2026-10-28","762-informe-economico-28-10-26","Monitor de gastos del Sector Público Nacional","Gasto nacional 2019–2026 a precios constantes y por habitante, por partida."],
+  ["2026-10-04","758-informe-economico-2026-10-04","Vademécum tributario de personas humanas 2026","Tributos nacionales, provinciales y municipales según ingreso, consumo y patrimonio."],
+  ["2026-09-13","749-informe-economico-13-09-26","Gasto de la Administración Pública Nacional: radiografía del ajuste","El ajuste del gasto devengado como punto de partida del Presupuesto 2027."]]},
+ {k:"rec", n:"Recaudación tributaria", c:"--pru", d:"Estimación mensual de la recaudación nacional en términos reales.", r:[
+  ["2026-12-01","773-informe-economico-01-12-26","Recaudación de noviembre","Caída real interanual estimada de 0,6%."],
+  ["2026-11-02","765-informe-economico-02-11-26","Recaudación de octubre","Suba real interanual estimada de 0,7%; caída de 2,7% en diez meses."],
+  ["2026-08-03","744-informe-economico-03-08-26","Recaudación de julio","Suba real interanual de 1,2%; caída de 4,3% en siete meses."]]},
+ {k:"cop", n:"Coparticipación federal", c:"--grn", d:"Transferencias automáticas de Nación a provincias y CABA.", r:[
+  ["2026-11-30","772-informe-economico-30-11-26","Transferencias de noviembre","Caída real interanual estimada de 4,1%; 0,8% en el año."],
+  ["2026-10-30","764-informe-economico-30-10-26","Transferencias de octubre","Suba real interanual estimada de 0,5%; caída de 0,5% en el año."],
+  ["2026-08-31","747-informe-economico-31-08-26","Transferencias de agosto","Estables en el mes, con caída en el acumulado del año."],
+  ["2026-07-31","743-informe-economico-31-07-26","Transferencias de julio","Suba real interanual de 7,5%; caída de 1,3% en el año."]]},
+ {k:"gas", n:"Gasto de la Administración Nacional", c:"--ocr", d:"Gasto primario devengado y pagado (base caja), en términos reales.", r:[
+  ["2026-11-06","766-informe-economico-06-11-26","Gasto de octubre","Pagado −9,7% y devengado −5,4% real interanual."],
+  ["2026-10-02","757-informe-economico-02-10-26","Gasto de septiembre","Devengado +5,2% y pagado −2,1% real interanual."],
+  ["2026-08-20","746-informe-economico-20-08-26","Gasto público nacional de julio","Caída real cercana al 7%, explicada sobre todo por jubilaciones."],
+  ["2026-08-05","745-informe-economico-05-08-2026","Gasto de julio","Devengado −8,9% real interanual; el pagado cayó menos."]]},
+ {k:"eje", n:"Ejecución presupuestaria del SPNF", c:"--plum", d:"Ingresos, gasto primario y resultado del Sector Público Nacional no Financiero, base caja.", r:[
+  ["2026-11-16","767-informe-economico-16-11-26","Ejecución de octubre","Ingresos −1,5% y gasto primario −7,2% real interanual."],
+  ["2026-10-16","760-informe-economico-16-10-26","Ejecución de septiembre","Ingresos +2,4% y gasto primario −0,9% real interanual."]]}
+];
+const esc = t => String(t).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const MES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const fc = s => { const [y,m,d] = s.split("-"); return `${+d} ${MES[m-1]} ${y}`; };
+document.getElementById("series").innerHTML = S.map(s => `<div class="s"><h3><i style="background:var(${s.c})"></i>${esc(s.n)}</h3><p class="d">${esc(s.d)}</p><ol>` +
+  s.r.map(r => `<li><time datetime="${r[0]}">${fc(r[0])}</time><div><a href="${U(r[1])}">${esc(r[2])}</a><small>${esc(r[3])}</small></div></li>`).join("") + `</ol></div>`).join("");
+
+}
+</script>
+</body>
+</html>
